@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ah-audio" content="https://pub-843ae84f0c864d21b1ee26ef78dea9a0.r2.dev/">
+<meta name="ah-data" content="https://pub-843ae84f0c864d21b1ee26ef78dea9a0.r2.dev/">
+<meta name="ah-idea" content="https://adventhymnals.org/api/search/idea">
+  <meta name="ah-build" content="856aff3a 2026-12-01T19:27Z">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hymn Practice</title>
+<link rel="icon" href="icons/ah-logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/ah-mark-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/ah-logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="number" id="hymnNumber">&nbsp;</div>
+  <div class="titles">
+    <h1 id="hymnTitle">Loading hymn</h1>
+    <p class="english" id="hymnEnglish" lang="en"></p>
+    <p class="credits" id="hymnCredits"></p>
+    <label class="tune-pick" id="tunePick" hidden><span>Tune</span><select id="tunePicker" aria-label="Tune"></select></label>
+  </div>
+  <div class="picker finder" id="finder">
+    <label class="finder-search">
+      <span class="visually-hidden">Find a hymn</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" id="finderTop" placeholder="Find a hymn: number or title" autocomplete="off" spellcheck="false"
+        role="combobox" aria-controls="finderList" aria-expanded="false">
+    </label>
+    <button class="finder-btn" id="finderBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="finderPanel" data-tip="All the hymns, by hymnal">
+      <span id="finderLabel">Hymns</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <select id="hymnPicker" hidden tabindex="-1" aria-hidden="true"></select>
+    <div class="finder-panel" id="finderPanel" hidden>
+      <div class="finder-view" id="finderMain">
+        <label class="finder-search in-panel">
+          <span class="visually-hidden">Search the hymns</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input type="search" id="finderQuery" placeholder="Number or title" autocomplete="off" spellcheck="false" aria-controls="finderList">
+        </label>
+        <div class="finder-tools">
+          <button type="button" class="finder-field" id="finderBooksBtn" aria-haspopup="dialog">
+            <span class="finder-h">Hymnals</span><span class="finder-val" id="finderBooksVal">All hymnals</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <label class="finder-field">
+            <span class="finder-h">Sort</span>
+            <select id="finderSort" aria-label="Sort the hymns"></select>
+          </label>
+        </div>
+        <div class="finder-chips" id="finderSound" role="radiogroup" aria-label="Sound"></div>
+        <div class="finder-picked" id="finderPicked"></div>
+        <p class="finder-count" id="finderCount" aria-live="polite"></p>
+        <ul class="finder-list" id="finderList" role="listbox" aria-label="Hymns"></ul>
+      </div>
+      <div class="finder-view" id="finderBooksView" hidden role="group" aria-label="Choose hymnals">
+        <div class="finder-books-head">
+          <button type="button" class="ghost finder-back" id="finderBack" aria-label="Back to the hymns">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <strong>Hymnals</strong>
+          <button type="button" class="ghost" id="finderBooksAll">All</button>
+        </div>
+        <label class="finder-search in-panel">
+          <span class="visually-hidden">Find a hymnal</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input type="search" id="finderBookQuery" placeholder="Find a hymnal" autocomplete="off" spellcheck="false">
+        </label>
+        <ul class="finder-booklist" id="finderBookList"></ul>
+        <button type="button" class="finder-done" id="finderBooksDone">Show the hymns</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="Playback and view">
+  <div class="transport">
+    <button class="play" id="playBtn" aria-label="Play" data-tip="Play or pause (space)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <button class="stop" id="stopBtn" aria-label="Stop and go to the beginning" data-tip="Stop and go to the beginning">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+    </button>
+    <div class="where" id="where">Ready</div>
+  </div>
+
+  <label class="tool tempo" data-tip="Tempo in beats a minute">
+    <span id="tempoLabel">96 a minute</span>
+    <input type="range" id="tempo" min="40" max="160" step="1" value="96" aria-label="Tempo">
+  </label>
+
+  <div class="tool key" role="group" aria-label="Key">
+    <button class="ghost kb" id="keyDown" aria-label="Down a semitone" data-tip="Key down a semitone (while playing: at the next bar)">−</button>
+    <button class="key-label" id="keyLabel" data-tip="The key being sung">D♭</button>
+    <button class="ghost kb" id="keyUp" aria-label="Up a semitone" data-tip="Key up a semitone (while playing: at the next bar)">+</button>
+  </div>
+
+  <div class="tool loop">
+    <button class="toggle" id="loopBtn" aria-pressed="false" data-tip="Repeat these bars (or drag across bars in the score)">Loop</button>
+    <label><span class="visually-hidden">Loop from bar</span><input type="number" id="loopFrom" min="1" value="1"></label>
+    <span class="dash">to</span>
+    <label><span class="visually-hidden">Loop to bar</span><input type="number" id="loopTo" min="1" value="4"></label>
+  </div>
+
+  <div class="tool views" role="group" aria-label="View">
+    <button class="seg" data-view="tracks" aria-pressed="true" data-tip="Each voice on its own staff, in one long line">Tracks</button>
+    <button class="seg" data-view="page" aria-pressed="false" data-tip="The score as a page, line after line">Page</button>
+    <button class="seg" data-view="solfa" aria-pressed="false" data-tip="Tonic sol-fa notation">Sol-fa</button>
+    <button class="seg" data-view="words" aria-pressed="false" data-tip="Words only (with chords when Chords is on)">Words</button>
+    <button class="seg" data-view="presenter" aria-pressed="false" data-tip="Large words and music for a projector">Presenter</button>
+  </div>
+
+  <div class="tool">
+    <button class="toggle" id="chordsBtn" aria-pressed="false" data-tip="Show chord names over the music">Chords</button>
+    <button class="toggle" id="pianoBtn" aria-pressed="false" data-tip="Piano roll at the bottom: drag its handle to resize">Piano</button>
+    <button class="toggle" id="practiceBtn" aria-pressed="false" data-tip="Feel the meter, and sing in tune with your part">Practice</button>
+    <button class="toggle" id="swmBtn" aria-pressed="false" data-tip="Sing with me: you sing, and the music joins you (the piano, or the choir), at your pace and in your key">Sing with me</button>
+    <button class="icon-btn" id="studioBtn" aria-label="Studio" data-tip="Studio: place the singers on a stage (further back is softer)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2.6"/><path d="M3 20c0-6 1.8-9 4-9s4 3 4 9z"/><circle cx="17" cy="6" r="2.6"/><path d="M13 20c0-6 1.8-9 4-9s4 3 4 9z"/></svg>
+    </button>
+  </div>
+
+  <details class="menu staves" id="stavesMenu">
+    <summary data-tip="How the voices are laid out on staves">Staves</summary>
+    <div class="menu-panel staves-panel" role="radiogroup" aria-label="Staves">
+      <button class="menu-item" data-layout="S|A|T|B"><span class="lay">S A T B</span><span>Open score</span></button>
+      <button class="menu-item" data-layout="SA|TB"><span class="lay">SA TB</span><span>Short score</span></button>
+      <button class="menu-item" data-layout="SA|T|B"><span class="lay">SA T B</span><span>Three staves</span></button>
+      <button class="menu-item" data-layout="S|A|TB"><span class="lay">S A TB</span><span>Three staves</span></button>
+      <button class="menu-item" data-acc-staff><span class="lay">RH LH</span><span>Piano staff</span></button>
+      <hr>
+      <p class="menu-h">Words</p>
+      <button class="menu-item" data-words-at="top"><span class="lay">⤒</span><span>Between the staves</span></button>
+      <button class="menu-item" data-words-at="bottom"><span class="lay">⤓</span><span>Below the bottom staff</span></button>
+      <button class="menu-item" data-words-at="every"><span class="lay">≡</span><span>Under every staff</span></button>
+    </div>
+  </details>
+
+  <details class="menu" id="optionsMenu">
+    <summary data-tip="Words, verses, singing, introduction, key and score size">Options</summary>
+    <div class="menu-panel">
+      <section class="opt">
+        <h4>Words under the notes</h4>
+        <div class="segmented" role="radiogroup" aria-label="Words under the notes">
+          <label><input type="radio" name="wordsMode" value="all"><span>All verses</span></label>
+          <label><input type="radio" name="wordsMode" value="current"><span>Sung verse</span></label>
+          <label><input type="radio" name="wordsMode" value="solfa"><span>Sol-fa</span></label>
+          <label><input type="radio" name="wordsMode" value="none"><span>None</span></label>
+        </div>
+        <p class="hint" id="wordsHint"></p>
+        <label class="switch-row"><span><strong>Write the verses out</strong><small>One long piece, verse after verse, instead of verses stacked under one staff.</small></span><input type="checkbox" class="switch" id="verseUnfold"></label>
+        <label class="switch-row"><span><strong>Line by line</strong><small>Page and sol-fa: one line at a time; from halfway the line is peeled away behind you, showing the next.</small></span><input type="checkbox" class="switch" id="lineByLine"></label>
+        <label class="switch-row"><span><strong>Line being sung</strong><small>Show it large in a bar below the score.</small></span><input type="checkbox" class="switch" id="nowbarToggle" checked></label>
+        <label class="row"><span>The presenter shows</span>
+          <select id="presenterShows"><option value="score">The score</option><option value="words">Words only, for projecting</option><option value="stanza">The whole stanza, for projecting</option></select>
+        </label>
+      </section>
+      <section class="opt">
+        <h4>Singing</h4>
+        <div class="row"><span>Verses to sing</span><div class="chips" id="verses"></div></div>
+        <p class="hint">Choose how each voice sounds in its row on the left: a singer, a choir aah, or piano.</p>
+        <label class="row" id="singEngineRow" hidden><span>Who sings</span>
+          <select id="singEngine"><option value="ask">Ask me</option><option value="stems">Recorded v1</option><option value="warble">Singers</option><option value="instrumental">Instruments</option></select>
+        </label>
+        <div class="row sung-row" id="sungRow"><span id="sungStatus"></span><button class="ghost" id="renderSingers" title="Record the singers at the current tempo, key and verses (about 1½ minutes per voice and verse)">Record at this tempo</button></div>
+        <label class="switch-row"><span><strong>Count in</strong><small>One bar of clicks before the music starts.</small></span><input type="checkbox" class="switch" id="countIn" checked></label>
+      </section>
+      <section class="opt">
+        <h4>Piano before and between verses</h4>
+        <p class="hint">Music played on the accompaniment while the singers rest.</p>
+        <label class="row"><span>Introduction, before verse 1</span><select id="intro"></select></label>
+        <label class="row"><span>Count-in</span><select id="countAt"><option value="start">Before the introduction</option><option value="verse">After the introduction</option></select></label>
+        <label class="row"><span>Interlude, between verses</span><select id="interlude"></select></label>
+      </section>
+      <section class="opt">
+        <h4>Rhythm</h4>
+        <label class="switch-row"><span><strong>Show syncopation</strong><small>Marks notes that start off the beat and are held through a stronger beat.</small></span><input type="checkbox" class="switch" id="showSync"></label>
+        <div class="row btn-row"><button class="ghost" id="addSync">Add syncopation to bars 1 to 4</button><button class="ghost" id="restoreRhythm" hidden>Back to the written rhythm</button></div>
+        <p class="hint">Uses the bars chosen for the loop. The note on beat 2 comes half a beat early and is held across the beat, in all four voices.</p>
+      </section>
+      <section class="opt">
+        <h4>Key</h4>
+        <label class="row"><span>Last verse</span>
+          <select id="lastVerseUp"><option value="0">Same key as the others</option><option value="1">Raised a half step</option><option value="2">Raised a whole step</option></select>
+        </label>
+        <p class="hint">A lift for the final verse. To move the whole hymn, use − and + in the toolbar; while playing they change key at the next bar.</p>
+      </section>
+      <section class="opt">
+        <h4>Score size</h4>
+        <div class="zoom"><button class="ghost" id="zoomOut" aria-label="Smaller score">−</button><button class="ghost" id="zoomIn" aria-label="Larger score">+</button></div>
+      </section>
+    </div>
+  </details>
+
+  <details class="menu more" id="moreMenu">
+    <summary class="icon-btn" aria-label="More: import, export, presenter, record" data-tip="Import, export, presenter and recording">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+    </summary>
+    <div class="menu-panel more-panel">
+      <button class="menu-item" id="importBtn" aria-label="Import a hymn from a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v7m-3-3l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Import a hymn from a PDF or image</span></button>
+      <button class="menu-item" id="importAudioBtn" aria-label="Import a recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Turn a recording into sheet music (about 10 minutes)</span></button>
+      <button class="menu-item" id="exportBtn" aria-label="Export the score as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17v-7m-3 3l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Save the score, as shown, to a PDF</span></button>
+      <hr>
+      <button class="menu-item" id="fullBtn" aria-label="Presenter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Presenter full screen, for a projector</span></button>
+      <button class="menu-item" id="pageBtn" aria-label="Presenter filling this window"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="8" width="12" height="8" fill="currentColor" opacity="0.35"/></svg><span>Presenter filling this window (Esc to leave)</span></button>
+      <button class="menu-item" id="windowBtn" aria-label="Presenter in its own window"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 4h9v9M20 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Presenter in its own window, to drag onto the projector</span></button>
+      <hr>
+      <button class="menu-item rec" id="recordBtn" aria-label="Record a video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg><span>Record the presenter to a video</span></button>
+    </div>
+  </details>
+  <input type="file" id="importFile" accept="application/pdf,image/png,image/jpeg" hidden>
+  <input type="file" id="importAudioFile" accept="audio/*,video/*,.mp3,.mp4,.m4a,.ogg,.wav,.flac,.webm" hidden>
+</div>
+
+<main class="workspace" id="workspace" data-view="tracks">
+  <aside class="headers" id="headers" aria-label="Tracks"></aside>
+  <div class="viewport" id="viewport">
+    <div class="sheet" id="sheet">
+      <div class="score" id="score"><p class="status">Preparing the score…</p></div>
+      <div class="loopbox-layer" id="loopLayer"></div>
+      <div class="sync-layer" id="syncLayer"></div>
+      <div class="ribbon" id="ribbon" hidden title="Drag to choose where playing continues"></div>
+    </div>
+    <div class="lane" id="lane" aria-label="Chords"></div>
+    <div class="alt-view" id="altView" hidden></div>
+  </div>
+  <div class="stage-wrap" id="stageWrap" hidden>
+    <canvas id="stage" aria-label="Presenter view"></canvas>
+    <button class="stage-exit" id="pageExit" aria-label="Leave full page">Leave full page (Esc)</button>
+  </div>
+</main>
+
+<section class="practice-panel" id="practicePanel" hidden aria-label="Practice">
+  <div class="pr-tabs" role="tablist" aria-label="Practice">
+    <button role="tab" id="tabMeter" aria-selected="true" aria-controls="prMeter">Feel the meter</button>
+    <button role="tab" id="tabSing" aria-selected="false" aria-controls="prSing">Sing in tune</button>
+    <button class="pr-close" id="practiceClose" aria-label="Close practice" title="Close practice">×</button>
+  </div>
+
+  <div class="pr-body" id="prMeter" role="tabpanel" aria-labelledby="tabMeter">
+    <div class="pr-conduct">
+      <svg id="conductor" aria-label="Conducting pattern"></svg>
+      <div class="pr-beat"><span id="beatNum">1</span><small id="meterLabel"></small></div>
+    </div>
+    <p class="hint pr-conduct-hint">Press play: the dot moves the way a conductor's hand does, landing on each beat, and the number counts the beats. Beat 1 is always the downward stroke.</p>
+    <div class="pr-col">
+      <label class="switch-row"><span><strong>Metronome</strong><small>A click on every beat, louder on beat 1.</small></span><input type="checkbox" class="switch" id="metronome"></label>
+      <button class="tap-pad" id="tapPad">Tap the beat<small>or press T while it plays</small></button>
+      <p class="hint" id="tapFeedback">Tap on every beat. Beat 1 of each bar is the strong one.</p>
+    </div>
+    <div class="pr-col">
+      <strong class="pr-h">Guess the meter</strong>
+      <p class="hint">A short tune plays without its score. Which meter is it in?</p>
+      <button class="ghost" id="quizPlay">Play a mystery tune</button>
+      <div class="pr-choices" id="quizChoices">
+        <button class="ghost" data-time="2/4">2/4</button><button class="ghost" data-time="3/4">3/4</button><button class="ghost" data-time="4/4">4/4</button><button class="ghost" data-time="6/8">6/8</button>
+      </div>
+      <p class="hint" id="quizFeedback"></p>
+    </div>
+  </div>
+
+  <div class="pr-body" id="prSing" role="tabpanel" aria-labelledby="tabSing" hidden>
+    <div class="pr-sing-bar">
+      <label class="row"><span>I am singing</span><select id="singVoice"></select></label>
+      <button class="play-text" id="micBtn">Start listening</button>
+      <label class="check"><input type="checkbox" id="muteMine" checked> Mute my part</label>
+      <label class="check"><input type="checkbox" id="anyOctave" checked> Any octave counts</label>
+      <div class="pr-readout"><strong id="pitchReadout">Not listening</strong><small id="tuneScore"></small><small id="followReadout"></small></div>
+    </div>
+    <canvas id="pitchLane" aria-label="Your pitch against the notes of your part"></canvas>
+    <p class="hint">Start listening, then press play and sing your part: your voice is the line, gilt when in tune, red when off. Stopped, it works as a tuner and names the note you sing. Use headphones, so the microphone hears only you.</p>
+  </div>
+</section>
+
+<section class="piano-panel" id="pianoPanel" hidden aria-label="Piano roll">
+  <button class="sheet-handle" id="pianoHandle" aria-expanded="false" aria-controls="pianoCanvas" data-tip="Open or close the piano roll">
+    <span class="sheet-title">Piano roll</span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <canvas id="pianoCanvas"></canvas>
+</section>
+
+<footer class="nowbar" id="nowbar">
+  <div class="chord-box"><div class="chord-now" id="chordNow"></div><div class="chord-next" id="chordNext"></div></div>
+  <div class="lines"><p class="line-now" id="lineNow"></p><p class="line-next" id="lineNext"></p></div>
+</footer>
+<p class="copyright"><span id="copyright"></span> <span id="credit"></span></p>
+
+<dialog class="studio" id="studio" aria-labelledby="studioTitle">
+  <div class="studio-head">
+    <h2 id="studioTitle">Studio</h2>
+    <p>Drag a singer back to make them softer, forward to make them louder, and sideways to move them left or right.</p>
+  </div>
+  <svg class="stage" role="group" aria-label="Stage"></svg>
+  <div class="studio-actions">
+    <button class="ghost" id="studioReset">Put everyone back</button>
+    <button class="play-text" id="studioClose">Done</button>
+  </div>
+</dialog>
+
+<dialog class="recdlg singdlg" id="swmDialog" aria-labelledby="swmTitle">
+  <h2 id="swmTitle">Sing with me</h2>
+  <p class="hint">You sing; the music joins you where you are, in your key, and keeps your pace.</p>
+  <strong class="pr-h">What should it do?</strong>
+  <div class="sing-choices">
+    <button class="sing-choice" data-swm-do="piano"><strong>Play the piano for me</strong><small>As a pianist accompanies a singer</small></button>
+    <button class="sing-choice" data-swm-do="sing"><strong>Sing along with me</strong><small>The choir sings every part with you</small></button>
+  </div>
+  <strong class="pr-h">Which hymn?</strong>
+  <div class="sing-choices">
+    <button class="sing-choice" data-swm-find="0"><strong>This hymn</strong><small id="swmThis">Start anywhere in it, any part</small></button>
+    <button class="sing-choice" data-swm-find="1"><strong>Find it from my singing</strong><small>Sing a line or two of any hymn</small></button>
+  </div>
+  <div class="dlg-row"><button class="ghost" id="swmCancel">Cancel</button><button class="play-text" id="swmStart">Start</button></div>
+</dialog>
+<div class="swm-bar" id="swmBar" hidden role="status"><span id="swmStatus"></span><button class="ghost" id="swmStop">Stop</button></div>
+<dialog class="recdlg singdlg" id="singDialog" aria-labelledby="singTitle">
+  <h2 id="singTitle">Singers</h2>
+  <div class="ver-grid" id="singGrid"></div>
+  <p class="ver-detail" id="singDetail" aria-live="polite"></p>
+  <div class="ver-chips ver-other" id="singOther"></div>
+  <div class="studio-actions">
+    <button class="ghost" id="singCancel">Cancel</button>
+    <button class="play-text" id="singDone">Done</button>
+  </div>
+  <div hidden id="singIcons"><span data-icon="warble"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.5 5.5c1.2 1 1.9 2.4 1.9 4s-.7 3-1.9 4M19.3 3c1.9 1.7 3 4 3 6.5s-1.1 4.8-3 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span data-icon="stems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v6m-2.6-2.6L12 16l2.6-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-icon="instrumental"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5v9M12 5v9M16 5v9M8 14v5M12 14v5M16 14v5" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 5h3v8h-3zM14.5 5h3v8h-3z" fill="currentColor"/></svg></span></div>
+</dialog>
+
+<dialog class="recdlg" id="recDialog" aria-labelledby="recTitle">
+  <h2 id="recTitle">Record a video</h2>
+  <div class="rec-grid">
+    <div class="row"><span id="recKindLabel">Make</span><div class="chips" id="recKind" role="radiogroup" aria-labelledby="recKindLabel">
+      <label><input type="radio" name="recKind" value="video" checked><span id="recKindVideo">A video</span></label>
+      <label><input type="radio" name="recKind" value="audio"><span id="recKindAudio">Sound only</span></label></div></div>
+    <label class="row" id="recShowsRow"><span>Show</span>
+      <select id="recShows"><option value="score">The score</option><option value="words">Words, a line at a time</option><option value="stanza">Words, the whole stanza</option></select></label>
+    <label class="row"><span>Singers</span><select id="recSing"></select></label>
+    <div class="row"><span>Verses</span><div class="chips" id="recVerses"></div></div>
+    <div class="row"><span>Voices heard</span><div class="chips" id="recVoices"></div></div>
+    <label class="row"><span>Accompaniment</span><select id="recAccomp"></select></label>
+    <label class="row"><span>Introduction</span><select id="recIntro"></select></label>
+    <label class="row"><span>Interlude</span><select id="recInterlude"></select></label>
+    <label class="row"><span>Count-in</span>
+      <select id="recCountIn"><option value="off">None</option><option value="start">Before the introduction</option><option value="verse">After the introduction</option></select></label>
+    <div class="row"><span id="recTakesLabel">Videos</span><div class="chips" id="recTakes"></div></div>
+    <p class="rec-sum" id="recSummary"></p>
+  </div>
+  <div class="studio-actions">
+    <button class="ghost" id="recCancel">Cancel</button>
+    <button class="play-text" id="recStart">Make the video</button>
+  </div>
+</dialog>
+
+<dialog class="recdlg" id="vidDialog" aria-labelledby="vidTitle">
+  <h2 id="vidTitle">Your videos are ready</h2>
+  <p class="rec-sum" id="vidNote">They are not saved yet. Choose where to keep each one.</p>
+  <ul class="vid-list" id="vidList"></ul>
+  <div class="studio-actions">
+    <button class="ghost" id="vidClose">Close</button>
+    <button class="play-text" id="vidSaveAll">Save all in a folder…</button>
+  </div>
+</dialog>
+
+<div class="measure-host" id="measureHost" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
