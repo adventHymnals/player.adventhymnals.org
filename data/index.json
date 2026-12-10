@@ -16279,6 +16279,238 @@
   "v": "6cbf65fac913b3c0b1d340412fc21c4aa3da36af76828d77eea3620acc468e19"
  },
  {
+  "id": "NZW-31",
+  "book": "NZW",
+  "number": "31",
+  "title": "Mungu Yu Mwema",
+  "path": "data/NZW/31.json",
+  "v": "db15d668f5fd38e281583cd3918148f179a90c74addb3abf74f4f107a811216a"
+ },
+ {
+  "id": "NZW-32",
+  "book": "NZW",
+  "number": "32",
+  "title": "Huruma Za Baba",
+  "path": "data/NZW/32.json",
+  "v": "e06e1ea81a478448e422fe7f6c412962cd04ddc7bcf2919ac8b2f9f114bd1d51"
+ },
+ {
+  "id": "NZW-33",
+  "book": "NZW",
+  "number": "33",
+  "title": "Hakuna Rafiki Kama Yesu",
+  "path": "data/NZW/33.json",
+  "v": "564329a4c7804f59afb4b81327838cbc948534a91620984a5a85887e5ad6558a"
+ },
+ {
+  "id": "NZW-35",
+  "book": "NZW",
+  "number": "35",
+  "title": "Mungu Anakujali",
+  "path": "data/NZW/35.json",
+  "v": "de169b1d6c79441a9bd76a9dd1c657c2e345b256d2b434025961767177267130"
+ },
+ {
+  "id": "NZW-36",
+  "book": "NZW",
+  "number": "36",
+  "title": "Bwana Ananijali",
+  "path": "data/NZW/36.json",
+  "v": "7828e68bbf4d291a3d04dac16070f373a24fa4eaaf167b07840e98001701b307"
+ },
+ {
+  "id": "NZW-37",
+  "book": "NZW",
+  "number": "37",
+  "title": "Ninajua Yesu Anijali",
+  "path": "data/NZW/37.json",
+  "v": "4ce1ad8b1546b2c3385be105b5ded556b322eb6fc920ba910d38e24f3d4293cd"
+ },
+ {
+  "id": "NZW-38",
+  "book": "NZW",
+  "number": "38",
+  "title": "Neema Ya Bwana",
+  "path": "data/NZW/38.json",
+  "v": "91b6bbf35fa6a8cc9ac7888fc4cd119cdde14277c31d7fc72c27d05fdc7dad70"
+ },
+ {
+  "id": "NZW-39",
+  "book": "NZW",
+  "number": "39",
+  "title": "Neema Ya Ajabu",
+  "path": "data/NZW/39.json",
+  "v": "0a87d0f9cd3aac085a2651d0a0695595639b4b619246223ed3dea815261a1305"
+ },
+ {
+  "id": "NZW-40",
+  "book": "NZW",
+  "number": "40",
+  "title": "Neema Ikaniokoa",
+  "path": "data/NZW/40.json",
+  "v": "dc279f69298dd034a9b627713a91605393fe1a7941ecfb98df2ef770f5a44d51"
+ },
+ {
+  "id": "NZW-41",
+  "book": "NZW",
+  "number": "41",
+  "title": "Vitu Vyote Vinapendeza",
+  "path": "data/NZW/41.json",
+  "v": "89cc69c7e51683264e820de3a218752055fba02d495c54aa940f30b6870f98f5"
+ },
+ {
+  "id": "NZW-42",
+  "book": "NZW",
+  "number": "42",
+  "title": "Dunia Ya Baba",
+  "path": "data/NZW/42.json",
+  "v": "dd436127c7a5f110f41db813803fb2c805e618a64e1e77098b5baaaea423966b"
+ },
+ {
+  "id": "NZW-43",
+  "book": "NZW",
+  "number": "43",
+  "title": "Bwana Upepo Wa Vuma",
+  "path": "data/NZW/43.json",
+  "v": "240c4de0b4cc851e304409a6adaa91f1993f8d44823d8bb115d1ca8f940081c1"
+ },
+ {
+  "id": "NZW-44",
+  "book": "NZW",
+  "number": "44",
+  "title": "Katika Bethlehem",
+  "path": "data/NZW/44.json",
+  "v": "779166ce71c6073b3821ad6d305c9c0c9f16f0535d04d9d39c529bba0aa91b6b"
+ },
+ {
+  "id": "NZW-45",
+  "book": "NZW",
+  "number": "45",
+  "title": "Furaha Kwa Ulimwengu",
+  "path": "data/NZW/45.json",
+  "v": "5c2011c9b8391a3b0f5c02fd5c88b9a6acba9168161bfb08c62f7b3be6325d8f"
+ },
+ {
+  "id": "NZW-46",
+  "book": "NZW",
+  "number": "46",
+  "title": "Nenda Ukatangaze",
+  "path": "data/NZW/46.json",
+  "v": "d0e0e58456c662feca6564d3ce1d9aec2a69549c8a09617e6618ff5f412fc37c"
+ },
+ {
+  "id": "NZW-47",
+  "book": "NZW",
+  "number": "47",
+  "title": "Malaika Wanaimba",
+  "path": "data/NZW/47.json",
+  "v": "0eaeec5830920fb0fbc8500711e119a5fef7931b4a836e856a0532003ca055fb"
+ },
+ {
+  "id": "NZW-48",
+  "book": "NZW",
+  "number": "48",
+  "title": "Furahini Katika Bwana",
+  "path": "data/NZW/48.json",
+  "v": "8b57106b67f12ce75ba7e797558b7e92b034995bc838091d95558638f7c36061"
+ },
+ {
+  "id": "NZW-49",
+  "book": "NZW",
+  "number": "49",
+  "title": "Njooni waminifu",
+  "path": "data/NZW/49.json",
+  "v": "d37979de84315a86b25aea23faf53918962970cd340c4fa2965ec7eee7dd0bee"
+ },
+ {
+  "id": "NZW-50",
+  "book": "NZW",
+  "number": "50",
+  "title": "Jana, Leo, Milele",
+  "path": "data/NZW/50.json",
+  "v": "dcd9d70a99c380175fe146091c073eeac7eed15a110df61201cd85633c923f4f"
+ },
+ {
+  "id": "NZW-51",
+  "book": "NZW",
+  "number": "51",
+  "title": "Nipe Habari Za Yesu",
+  "path": "data/NZW/51.json",
+  "v": "8b45b23cce91f53ec75a5231e3b4dced12a77605dbe97713ae58eb9852c73548"
+ },
+ {
+  "id": "NZW-52",
+  "book": "NZW",
+  "number": "52",
+  "title": "Niuonapo Msalaba",
+  "path": "data/NZW/52.json",
+  "v": "4e52c71f91dd0c08683ee11d51a7e5554ccc6f022332a8b3bf2e70a81ff69290"
+ },
+ {
+  "id": "NZW-53",
+  "book": "NZW",
+  "number": "53",
+  "title": "Pale Msalabani",
+  "path": "data/NZW/53.json",
+  "v": "7b528d59c44be9ec69362ba31d4304fe5216453bff3685e77faeacb1ce24bd20"
+ },
+ {
+  "id": "NZW-54",
+  "book": "NZW",
+  "number": "54",
+  "title": "Ulikuwepo Pale",
+  "path": "data/NZW/54.json",
+  "v": "b7770df4d1987cda36346c6cb4cfd236cf5b3ac0491929bdaa7ce3fd1b784bb0"
+ },
+ {
+  "id": "NZW-55",
+  "book": "NZW",
+  "number": "55",
+  "title": "Msalaba Wa Kale",
+  "path": "data/NZW/55.json",
+  "v": "f4ff751c7cce8f614509171aba2cc0c5a02b5f80c1547142250346921c43d543"
+ },
+ {
+  "id": "NZW-56",
+  "book": "NZW",
+  "number": "56",
+  "title": "Alleluya Msifu Yesu",
+  "path": "data/NZW/56.json",
+  "v": "530cd6926ccc7feded0b2cbfab1a161544ca904eb02949dba5768c50c36ea715"
+ },
+ {
+  "id": "NZW-57",
+  "book": "NZW",
+  "number": "57",
+  "title": "Kristo Amefufuka",
+  "path": "data/NZW/57.json",
+  "v": "ba09042de51a36dd0364e59622e6c7633609e7e3f3b7d66b5955576afa77c8a0"
+ },
+ {
+  "id": "NZW-58",
+  "book": "NZW",
+  "number": "58",
+  "title": "Sikia Hadithi",
+  "path": "data/NZW/58.json",
+  "v": "dfc87e441e626622f7c9af3ea8ce70393225ab68c4131d056aafd8bb5f22f006"
+ },
+ {
+  "id": "NZW-59",
+  "book": "NZW",
+  "number": "59",
+  "title": "Niimbe Pendo Lake",
+  "path": "data/NZW/59.json",
+  "v": "da9a7d636eeeb4b165215b6beee5f7bc9e358ce1014d3097b9cd1a08048c21c5"
+ },
+ {
+  "id": "NZW-60",
+  "book": "NZW",
+  "number": "60",
+  "title": "Je Yesu Hunijali ?",
+  "path": "data/NZW/60.json",
+  "v": "c55b1976070105e1bfebcc02b572880288962474402e43021a0e2e1fb400f7f5"
+ },
+ {
   "id": "SDAH-1",
   "book": "SDAH",
   "number": "1",
