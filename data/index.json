@@ -525,7 +525,15 @@
   "number": "60",
   "title": "Lead Me Gently Home, Father",
   "path": "data/AHC/60.json",
-  "v": "f29f123ea98e1afadd9ae18a5ec0cba226f5bf39638090348f38d3333e58472b"
+  "v": "c59153dcccb496aaedc1ee2984e97906e4716c0203f449d7eea7f57ee9cf1b2c"
+ },
+ {
+  "id": "AHC-61",
+  "book": "AHC",
+  "number": "61",
+  "title": "Whispering Hope",
+  "path": "data/AHC/61.json",
+  "v": "b76f8a0a496e0231ce9b651d28d4efad9ba36fd364e709503039991aaef19816"
  },
  {
   "id": "ANTHEMS-1",
