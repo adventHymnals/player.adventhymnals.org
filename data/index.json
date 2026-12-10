@@ -16031,6 +16031,246 @@
   "v": "0d4d9cb9625d3b5978c471d54b1c39fd4ba78b4aad88a2b0e2d806a4f3d55b99"
  },
  {
+  "id": "NZW-1",
+  "book": "NZW",
+  "number": "1",
+  "title": "Msifu Bwana",
+  "path": "data/NZW/1.json",
+  "v": "ba5099f027026d605b60be4759ffa0be7a694de0f2f19669f0b652edf430739f"
+ },
+ {
+  "id": "NZW-2",
+  "book": "NZW",
+  "number": "2",
+  "title": "Viumbe vyote",
+  "path": "data/NZW/2.json",
+  "v": "1911471822045087c04e33d98dc3d95c9760ee77dede8c40838328375964b880"
+ },
+ {
+  "id": "NZW-3",
+  "book": "NZW",
+  "number": "3",
+  "title": "Tena Mwokozi Twalitukuza",
+  "path": "data/NZW/3.json",
+  "v": "e723660e12838d32d6eafed3dd4aaccd24f3f07f675a7ac8492c59dabadd884a"
+ },
+ {
+  "id": "NZW-4",
+  "book": "NZW",
+  "number": "4",
+  "title": "Kumwabudu Bwana",
+  "path": "data/NZW/4.json",
+  "v": "4926050d115b6a1db1eb582d534d45edf5146a6332e21712c8f875a144e0efb5"
+ },
+ {
+  "id": "NZW-5",
+  "book": "NZW",
+  "number": "5",
+  "title": "Heshima Na Utukufu",
+  "path": "data/NZW/5.json",
+  "v": "6d48d2a54034b80c75f052ae60ae25dea165d4c1a0995a03b315827c1eb36124"
+ },
+ {
+  "id": "NZW-6",
+  "book": "NZW",
+  "number": "6",
+  "title": "Sayuni Bwana Atawala",
+  "path": "data/NZW/6.json",
+  "v": "e13dbc2f65666058119a010f12415f2edd8eff285fa535c938a5e33bd552c16f"
+ },
+ {
+  "id": "NZW-7",
+  "book": "NZW",
+  "number": "7",
+  "title": "Mwumbaji Mfalme",
+  "path": "data/NZW/7.json",
+  "v": "5910138f607d1db6087f0d9dc4119e62047b64bfee19ca419489bd4222a0260e"
+ },
+ {
+  "id": "NZW-8",
+  "book": "NZW",
+  "number": "8",
+  "title": "Milele Mungu Pekee",
+  "path": "data/NZW/8.json",
+  "v": "194e926d1455fa793b6756aa82a9a4fdd1b7182bb032d84c016de31bbeaefae4"
+ },
+ {
+  "id": "NZW-9",
+  "book": "NZW",
+  "number": "9",
+  "title": "Mbele Ya Yehova",
+  "path": "data/NZW/9.json",
+  "v": "920e41d7cfb50d1334b9e84ce1c8914d809e10047223cb31e57402402f7faaca"
+ },
+ {
+  "id": "NZW-10",
+  "book": "NZW",
+  "number": "10",
+  "title": "Msifuni Bwana Enyi Mbingu",
+  "path": "data/NZW/10.json",
+  "v": "4ba1026b3942b22f8553a7355cddb4e25b5cc29b7a1be1a691acd50308001864"
+ },
+ {
+  "id": "NZW-11",
+  "book": "NZW",
+  "number": "11",
+  "title": "Wastahili Bwana",
+  "path": "data/NZW/11.json",
+  "v": "e5319f5be54bb2aa4b51620d476175b5008bcd8f4cc039219e4fb83ee2cf7d72"
+ },
+ {
+  "id": "NZW-12",
+  "book": "NZW",
+  "number": "12",
+  "title": "Tumekusanyika",
+  "path": "data/NZW/12.json",
+  "v": "c60644e504a01351f0376398b69d26ea4daf44bf61572233ad6ace87e4f0890c"
+ },
+ {
+  "id": "NZW-13",
+  "book": "NZW",
+  "number": "13",
+  "title": "Wakristo Imbeni",
+  "path": "data/NZW/13.json",
+  "v": "cd3679d96d61d1549d8f121a4f73af4b5580bc4d758fb00f93c468cd202013ed"
+ },
+ {
+  "id": "NZW-14",
+  "book": "NZW",
+  "number": "14",
+  "title": "Bwana Asubuhi",
+  "path": "data/NZW/14.json",
+  "v": "ceea6c87895ef78b5e4fbb266799a6b1eb382d5f7f440832e11dcf51a1ad12fa"
+ },
+ {
+  "id": "NZW-15",
+  "book": "NZW",
+  "number": "15",
+  "title": "Mapya Ni Mapenzi",
+  "path": "data/NZW/15.json",
+  "v": "ebcf77f076cbf4c313740a3cfdacf154e6e0a20b0d39770aab702fcdbe269733"
+ },
+ {
+  "id": "NZW-16",
+  "book": "NZW",
+  "number": "16",
+  "title": "Ombi La Jioni",
+  "path": "data/NZW/16.json",
+  "v": "75afb6ac77f255bc44ea337f1b875bfb19e73a499a59796078b54bde43f9fc83"
+ },
+ {
+  "id": "NZW-17",
+  "book": "NZW",
+  "number": "17",
+  "title": "Baba Twakushukuru",
+  "path": "data/NZW/17.json",
+  "v": "898dff1c4c87bce1d9ca84e387792c3e3760f5096999af13abe4bd923d279b58"
+ },
+ {
+  "id": "NZW-18",
+  "book": "NZW",
+  "number": "18",
+  "title": "Magharibi Jua",
+  "path": "data/NZW/18.json",
+  "v": "e09a9d8bfe81a07f9d16c2208113677fc27017797b541b83f006856e5b244059"
+ },
+ {
+  "id": "NZW-19",
+  "book": "NZW",
+  "number": "19",
+  "title": "Kaa Nami",
+  "path": "data/NZW/19.json",
+  "v": "e0aa37249254f86f0774e67e5597e4ab898b1ca5ef8f8b8d59e837a639c082c2"
+ },
+ {
+  "id": "NZW-20",
+  "book": "NZW",
+  "number": "20",
+  "title": "Tutokapo Tubariki",
+  "path": "data/NZW/20.json",
+  "v": "2b2e7201160b290d3a04df51c6b6ed3cbd8a48687bc234ab6701bd5ad6ba50ea"
+ },
+ {
+  "id": "NZW-21",
+  "book": "NZW",
+  "number": "21",
+  "title": "Mungu Awe Nanyi",
+  "path": "data/NZW/21.json",
+  "v": "2f9f7ef52c631b3878e462b7526677e3ea70b8dcf2502b040c44f4033b5940b8"
+ },
+ {
+  "id": "NZW-22",
+  "book": "NZW",
+  "number": "22",
+  "title": "Tubariki Tutokapo",
+  "path": "data/NZW/22.json",
+  "v": "15611fcdcc4a2501d40ce34b79a1397a419686a6bf8249ad050d2ca4e31e91d5"
+ },
+ {
+  "id": "NZW-23",
+  "book": "NZW",
+  "number": "23",
+  "title": "Mtakatifu, Mtakatifu, Mtakatifu",
+  "path": "data/NZW/23.json",
+  "v": "e9945698b9c88e70141cd67b498f0cc418623cd5adf612cb56996fb83a577e12"
+ },
+ {
+  "id": "NZW-24",
+  "book": "NZW",
+  "number": "24",
+  "title": "Msifuni Baba",
+  "path": "data/NZW/24.json",
+  "v": "a157bb7f26c79af336c8efca7fd4db0cfb77795e03c62235df67454aadf12d4e"
+ },
+ {
+  "id": "NZW-25",
+  "book": "NZW",
+  "number": "25",
+  "title": "Mungu Mtukufu",
+  "path": "data/NZW/25.json",
+  "v": "d197b544ba517d3c2d3db4587126f7755dd8aa989276f40b2b59773c5955fe45"
+ },
+ {
+  "id": "NZW-26",
+  "book": "NZW",
+  "number": "26",
+  "title": "Nasifu Shani Ya Mungu",
+  "path": "data/NZW/26.json",
+  "v": "f53c256afb1dbc2c57dba6d143571e60d5100582d49b4b4f49cf9143d8db4042"
+ },
+ {
+  "id": "NZW-27",
+  "book": "NZW",
+  "number": "27",
+  "title": "Na Tumwabudu",
+  "path": "data/NZW/27.json",
+  "v": "a85666da4a84767b2db64fef6f7414b1c198a17aa1138852f500737b9fa74987"
+ },
+ {
+  "id": "NZW-28",
+  "book": "NZW",
+  "number": "28",
+  "title": "Bwana Mungu",
+  "path": "data/NZW/28.json",
+  "v": "3611095b32759364cf20a00fefd986dee771a2c920ac131dc58f13a60cfb024b"
+ },
+ {
+  "id": "NZW-29",
+  "book": "NZW",
+  "number": "29",
+  "title": "Mungu Msaada Wetu",
+  "path": "data/NZW/29.json",
+  "v": "b7b6fc180cdd65ae2e91e28009290caaa7cd43d6ec24418d8ded7ababe87f9e2"
+ },
+ {
+  "id": "NZW-30",
+  "book": "NZW",
+  "number": "30",
+  "title": "Kweli U Mwaminifu",
+  "path": "data/NZW/30.json",
+  "v": "6cbf65fac913b3c0b1d340412fc21c4aa3da36af76828d77eea3620acc468e19"
+ },
+ {
   "id": "SDAH-1",
   "book": "SDAH",
   "number": "1",
@@ -16513,9 +16753,7 @@
   "number": "50",
   "title": "Abide With Me",
   "path": "data/SDAH/50.json",
-  "sung": true,
-  "sv": "0deba22374845d322415f38fada16ef6353c7d5c82faf0b8099ae67e47fb04f2",
-  "v": "effd3dcde6919c01bb9afa5f912ac81e0a381177b71978c752753d267c4bec46"
+  "v": "84fbeacf04948a6a93efe5bc04bc53a2ccb982870da9ddeba50a0c85bc225945"
  },
  {
   "id": "SDAH-51",
